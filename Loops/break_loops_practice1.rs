@@ -1,7 +1,7 @@
 use std::io;
 
 fn main() {
-    println!("Enter a number:");
+    println!("Enter a number(not enter 3):");
 
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
