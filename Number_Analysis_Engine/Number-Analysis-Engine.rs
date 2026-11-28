@@ -5,21 +5,33 @@ fn main() {
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
     let count: i32 = input.trim().parse().unwrap();
+
+    input.clear();
+    io::stdin().read_line(&mut input).unwrap();
+    let num1: i32 = input.trim().parse().unwrap();
+
     let mut sum: i32 = 0;
     let mut average: f64 = 0.0;
-    let mut max: i32 = 0;
-    let mut minimun: i32 = 0;
-    let mut even_odd: i32 = 0;
+    let mut max: i32 = num1;
+    let mut minimun: i32 = num1;
+    let mut even: i32 = 0;
+    let mut odd: i32 = 0;
 
     println!("Enter the numbers that will be analysed:");
 
-    for _i in 0..count {
+    for _i in 0..(count - 1) {
+        if count == 0 {
+            break;
+        }
+
         input.clear();
         io::stdin().read_line(&mut input).unwrap();
         let num: i32 = input.trim().parse().unwrap();
 
-        if num == 0 {
-            break;
+        if num % 2 == 0 {
+            even += 1;
+        } else {
+            odd += 1;
         }
 
         if max < num {
@@ -30,17 +42,14 @@ fn main() {
             minimun = num;
         }
 
-        if num % 2 == 0 {
-            even_odd = num;
-        }
-
         sum = sum + num;
-        average = (sum / count).into();
+        average = sum as f64 / count as f64;
     }
     println!("The results: ");
     println!("{sum}");
     println!("{average}");
     println!("{max}");
     println!("{minimun}");
-    println!("{even_odd}");
+    println!("{even}");
+    println!("{odd}");
 }
