@@ -6,24 +6,31 @@ fn main() {
     io::stdin().read_line(&mut input).unwrap();
     let count: i32 = input.trim().parse().unwrap();
 
+    if count <= 0 {
+        return;
+    }
+
+    println!("Enter the numbers that will be analysed:");
+
     input.clear();
     io::stdin().read_line(&mut input).unwrap();
     let num1: i32 = input.trim().parse().unwrap();
 
-    let mut sum: i32 = 0;
+    let mut sum: i32 = num1;
     let mut average: f64 = 0.0;
     let mut max: i32 = num1;
     let mut minimun: i32 = num1;
+
     let mut even: i32 = 0;
     let mut odd: i32 = 0;
 
-    println!("Enter the numbers that will be analysed:");
+    if num1 % 2 == 0 {
+        even += 1;
+    } else {
+        odd += 1;
+    }
 
     for _i in 0..(count - 1) {
-        if count == 0 {
-            break;
-        }
-
         input.clear();
         io::stdin().read_line(&mut input).unwrap();
         let num: i32 = input.trim().parse().unwrap();
@@ -43,8 +50,10 @@ fn main() {
         }
 
         sum = sum + num;
-        average = sum as f64 / count as f64;
     }
+
+    average = sum as f64 / count as f64;
+
     println!("The results: ");
     println!("{sum}");
     println!("{average}");
