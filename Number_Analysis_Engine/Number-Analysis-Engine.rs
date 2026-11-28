@@ -18,7 +18,7 @@ fn main() {
         io::stdin().read_line(&mut input).unwrap();
         let num: i32 = input.trim().parse().unwrap();
 
-        if count == 0 {
+        if num == 0 {
             break;
         }
 
