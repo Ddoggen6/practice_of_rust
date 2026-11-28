@@ -6,9 +6,10 @@ fn main() {
     io::stdin().read_line(&mut input).unwrap();
     let count: i32 = input.trim().parse().unwrap();
     let mut sum: i32 = 0;
-    let mut average: i32 = 0;
+    let mut average: f64 = 0.0;
     let mut max: i32 = 0;
     let mut minimun: i32 = 0;
+    let mut even_odd: i32 = 0;
 
     println!("Enter the numbers that will be analysed:");
 
@@ -16,6 +17,10 @@ fn main() {
         input.clear();
         io::stdin().read_line(&mut input).unwrap();
         let num: i32 = input.trim().parse().unwrap();
+
+        if num == 0 {
+            break;
+        }
 
         if max < num {
             max = num;
@@ -25,12 +30,17 @@ fn main() {
             minimun = num;
         }
 
+        if num % 2 == 0 {
+            even_odd = num;
+        }
+
         sum = sum + num;
-        average = (num / count).into();
+        average = (sum / count).into();
     }
     println!("The results: ");
     println!("{sum}");
     println!("{average}");
     println!("{max}");
     println!("{minimun}");
+    println!("{even_odd}");
 }
