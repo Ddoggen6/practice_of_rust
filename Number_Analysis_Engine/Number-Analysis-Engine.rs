@@ -17,7 +17,7 @@ fn main() {
     let num1: i32 = input.trim().parse().unwrap();
 
     let mut sum: i32 = num1;
-    let mut average: f64 = 0.0;
+    let mut average: f64;
     let mut max: i32 = num1;
     let mut minimun: i32 = num1;
 
