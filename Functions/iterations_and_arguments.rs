@@ -9,6 +9,8 @@ fn bigger(arg1: f64, arg2: f64) -> f64 {
 }
 
 fn main() {
+    println!("Enter 3 values:");
+
     let mut input_iter = String::new();
     let mut input_num1 = String::new();
     let mut input_num2 = String::new();
