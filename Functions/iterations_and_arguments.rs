@@ -9,7 +9,7 @@ fn bigger(arg1: f64, arg2: f64) -> f64 {
 }
 
 fn main() {
-    println!("Enter 3 values:");
+    println!("Enter 3 values, one will be the quantity of iterations:");
 
     let mut input_iter = String::new();
     let mut input_num1 = String::new();
